@@ -50,4 +50,4 @@ h2{font-size:25px;line-height:1.35}canvas.p{image-rendering:pixelated;display:bl
 @media(max-width:820px){.gl{grid-template-columns:1fr}}
 .mk{width:34px;height:34px;display:block}.ball{flex-direction:column;gap:3px}.mini .mk{width:20px;height:20px;margin:2px auto}
 .how .mk{width:34px;height:34px;background:none}
-.fly{position:absolute;font-style:normal;font-weight:700;z-index:3;pointer-events:none;white-space:nowrap}.sky{isolation:isolate}.sky .fly{z-index:-1}#modal .fly{z-index:25}.sb.big{background:#ffd400;border-color:#fff3a6 #8a7200 #8a7200 #fff3a6}
+.fly{position:absolute;font-style:normal;font-weight:700;z-index:3;pointer-events:none;white-space:nowrap}.sky{isolation:isolate}.sky .fly{z-index:-1}#modal .fly{z-index:25}
