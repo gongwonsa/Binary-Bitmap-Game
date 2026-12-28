@@ -153,8 +153,13 @@ function submit(late) {
 }
 function hang(full) { const t = $('#ti').value.trim(); if (!t) return toast('제목을 써 주세요.'); if ($('#to')) S.to = $('#to').value; Object.assign(S, { title: t, sub: true, full: full || S.full && !!S.code, late: !full, subPx: S.px, subPal: S.pal.join(','), hidden: false }); queueSave(); go('done'); }
 function queueSave() { S.ver = Math.max(Math.floor(now()), (S.ver || 0) + 1); S.need = true; save(); sync(); }
-function done() { app(win('전시회에 걸었어요!', `<div class="g2" style="align-items:center"><div class="wall vline">${stage(S.subPx, S.subPal.split(','), S.deco)}</div><div class="stack">${T() ? '' : S.full ? `<div class="paper"><b>내 미니게임 입장 코드</b><div class="mono" style="font-size:52px">${S.code || '받는 중...'}</div>${S.code ? '위쪽 [내 입장 코드]에서 언제든 다시 볼 수 있어요.' : '코드가 늦게 와도 게임은 먼저 할 수 있어요.'}</div>` : '<div class="paper">30칸 이상, 3색 이상 칠해서 다시 제출하면 미니게임이 열려요.</div>'}<button class="go" onclick="go('deco')">작품 꾸미기</button><button class="go" onclick="go('games')">미니게임</button><button class="go" onclick="go('gallery')">전시회 가기</button><button onclick="go('draw')">그림 수정하기</button></div></div>`)); }
-function showCode() { say('내 입장 코드', `<div class="mono" style="font-size:56px;text-align:center">${S.code}</div>나만 쓸 수 있는 코드예요.`); }
+function done() { app(win('전시회에 걸었어요!', `<div class="g2" style="align-items:center"><div class="wall vline">${stage(S.subPx, S.subPal.split(','), S.deco)}</div><div class="stack">${T() ? '' : S.full ? `<div class="paper"><b>내 미니게임 입장 코드</b><div class="mono" style="font-size:52px">${S.code || '받는 중...'}</div>${S.code ? '<button onclick="copyCode()">복사하기</button><br>위쪽 [내 입장 코드]에서 언제든 다시 볼 수 있어요.' : '코드가 늦게 와도 게임은 먼저 할 수 있어요.'}</div>` : '<div class="paper">30칸 이상, 3색 이상 칠해서 다시 제출하면 미니게임이 열려요.</div>'}<button class="go" onclick="go('deco')">작품 꾸미기</button><button class="go" onclick="go('games')">미니게임</button><button class="go" onclick="go('gallery')">전시회 가기</button><button onclick="go('draw')">그림 수정하기</button></div></div>`)); }
+function showCode() { modal('내 입장 코드', `<div><div class="mono" style="font-size:56px;text-align:center">${S.code}</div>나만 쓸 수 있는 코드예요.</div><button onclick="copyCode()">복사하기</button><button class="go" onclick="close_()">알겠어요</button>`); }
+let copied = ''; // 태블릿이 붙여넣기를 막아도 이 사이트 안에서는 되도록 따로 기억
+async function copyCode() {
+  copied = String(S.code); try { await navigator.clipboard.writeText(copied); } catch (e) { const t = document.createElement('textarea'); t.value = copied; t.style.cssText = 'position:fixed;top:0;opacity:0;user-select:text;-webkit-user-select:text'; document.body.append(t); t.select(); try { document.execCommand('copy'); } catch (x) { } t.remove(); }
+  toast('복사했어요. 미니게임 입장 화면에서 [붙여넣기]를 눌러요.', 3500);
+}
 
 /* 꾸미기 */
 let tab = 's', on = -1;

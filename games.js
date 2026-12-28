@@ -7,7 +7,8 @@ function gate() {
   if (!S.code) { toast('코드가 오기 전이라 임시로 입장했어요.'); return true; }
   let v = ''; const show = () => { $('#kc').textContent = v.padEnd(6, '·'); };
   window.key = k => { v = k === 'x' ? v.slice(0, -1) : (v + k).slice(0, 6); show(); if (v.length === 6) { if (v === S.code) { S.gate = true; save(); go('games'); } else { v = ''; show(); toast('내 입장 코드와 달라요.'); } } };
-  modal('미니게임 입장 코드', `<div id="kc" class="mono" style="font-size:46px;text-align:center;background:#fff">······</div><div class="g3" style="gap:8px">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button onclick="key('${n}')">${n}</button>`).join('')}<button onclick="close_()">닫기</button><button onclick="key('0')">0</button><button onclick="key('x')">지우기</button></div><button onclick="toast('내 입장 코드: '+S.code,5000)">내 입장 코드 보기</button>`); return false;
+  window.pasteCode = async () => { let t = copied; if (!t) try { t = await navigator.clipboard.readText(); } catch (e) { } const c = String(t || '').replace(/\D/g, ''); if (!$('#kc')) return; if (c.length !== 6) return toast('복사한 입장 코드가 없어요. [내 입장 코드]에서 [복사하기]를 먼저 눌러요.', 3500); v = ''; key(c); };
+  modal('미니게임 입장 코드', `<div id="kc" class="mono" style="font-size:46px;text-align:center;background:#fff">······</div><div class="g3" style="gap:8px">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button onclick="key('${n}')">${n}</button>`).join('')}<button onclick="close_()">닫기</button><button onclick="key('0')">0</button><button onclick="key('x')">지우기</button></div><div class="g2"><button onclick="pasteCode()">붙여넣기</button><button onclick="toast('내 입장 코드: '+S.code,5000)">내 입장 코드 보기</button></div>`); return false;
 }
 const start = (k, f) => S.seen[k] ? f() : how(k, f);
 const gcard = (cls, no, name, pic, text, state, btns) => `<section class="gc ${cls}"><h3><i>${no}</i>${name}</h3><div class="gp">${pic}</div><div class="gb"><div>${text}</div><b>${state}</b><div class="gk">${btns}</div></div></section>`;
